@@ -2,7 +2,7 @@ Attribute VB_Name = "CalyxCore"
 ' Calyx SDK for VB6
 Option Explicit
 
-Public Const CALYX_SDK_VERSION As String = "0.1.0"
+Public Const CALYX_SDK_VERSION As String = "0.2.0"
 
 ' The shared functions of the SDK: text encoding, idempotency keys, checks, field access, error
 ' mapping and answer handling. Most are pure, so the VB6 tests can call them directly.

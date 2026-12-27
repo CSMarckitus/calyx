@@ -332,6 +332,11 @@ again unless the request names one. The core logs "Device identity chosen." with
 for a pairing code, the core answers `FAILED_PRECONDITION`. WhatsApp gives no reason: check the
 phone number first, then try another entry.
 
+**A new pairing code.** The phone can ask for a new pairing code while the pairing is open. The
+core then asks WhatsApp for a new code, with no notification on the phone, and the stream sends
+it as a new `NEEDS_AUTH` update. Show the newest code. When WhatsApp wants the person to ask for
+the code, the pairing ends with `DEADLINE_EXCEEDED`. Start the pairing again.
+
 **Locale.** A language and a country, in the form `es-ES` (two lower-case letters, a hyphen, two
 upper-case letters). The instance sends it to WhatsApp at the pairing and at every later
 connection. The core checks only the form, not that the codes exist.

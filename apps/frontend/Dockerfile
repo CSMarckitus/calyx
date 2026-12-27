@@ -8,7 +8,8 @@
 FROM node:26.13-alpine AS build
 WORKDIR /src
 # Manifests first, so the install is cached between builds.
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+# .pnpmfile.cjs changes one package at install time, and the lock file holds its checksum.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .pnpmfile.cjs ./
 # Node 26 has no corepack, so npm installs the pnpm of the "packageManager" field.
 RUN npm install -g "$(node -p "require('./package.json').packageManager")"
 COPY apps/frontend/package.json apps/frontend/

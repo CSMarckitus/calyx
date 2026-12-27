@@ -93,6 +93,11 @@ lists the rest of its commands, for example `apps/core/README.md`.
 `.env.example` and the tables "Values to fill in" and "Optional" of `README.md` list every value
 of `.env`. When you add, change or remove a variable, change both in the same pull request.
 
+### Record a change
+
+`CHANGELOG.md` lists the changes of each version. When a change is visible to the people who use
+Calyx, add one line for it to the section "Unreleased", in the same pull request.
+
 ### Change the product version
 
 The `version` field of the root `package.json` is the one source of the product version. The
@@ -108,3 +113,6 @@ core, the backend, the panel and the client SDKs all use it.
 5. Run `pnpm version:check`. It fails when a copy has another version.
 6. Before a release, run `pnpm version:image-check`. It builds the core and backend images. Then
    it checks `--version` in each. This step needs Docker.
+7. In `CHANGELOG.md`, move the lines of "Unreleased" to a new section with the version and the
+   date. Then add the version to the links at the end of the file.
+8. Copy the new section of `CHANGELOG.md` to the notes of the release on GitHub.

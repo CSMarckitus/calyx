@@ -242,14 +242,17 @@ func (w *world) freshClient(t *testing.T, withUser bool) uuid.UUID {
 // requireClientAccess checks that a fresh client still has its active user, or its pending invitation.
 func (w *world) requireClientAccess(t *testing.T, clientID uuid.UUID, user bool) {
 	t.Helper()
-	q := `SELECT count(*) FROM invitations WHERE client_id = $1 AND accepted_at IS NULL AND expires_at > now()`
+	// The fake clock sets expires_at, so the check uses the fake clock too, not the now() of the database.
+	q := `SELECT count(*) FROM invitations WHERE client_id = $1 AND accepted_at IS NULL AND expires_at > $2`
+	args := []any{clientID, w.e.Clock.Now()}
 	what := "pending invitation"
 	if user {
 		q = `SELECT count(*) FROM users WHERE client_id = $1`
+		args = []any{clientID}
 		what = "user"
 	}
 	var n int
-	if err := w.e.Deps.Pool.QueryRow(context.Background(), q, clientID).Scan(&n); err != nil {
+	if err := w.e.Deps.Pool.QueryRow(context.Background(), q, args...).Scan(&n); err != nil {
 		t.Fatal(err)
 	}
 	if n != 1 {

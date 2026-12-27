@@ -4,10 +4,10 @@
 
 # Calyx API
 
-**A self-hosted engine to connect WhatsApp numbers to your software, with guardrails against spam
-built into its foundation.**
+**A self-hosted WhatsApp API: an engine to connect WhatsApp numbers to your software, with
+guardrails against spam built into its foundation.**
 
-![Version](https://img.shields.io/badge/version-0.1.0-orange)
+![Version](https://img.shields.io/badge/version-0.2.0-orange)
 ![Status](https://img.shields.io/badge/status-alpha-orange)
 ![License](https://img.shields.io/badge/license-AGPL--3.0%20%2F%20Apache--2.0-blue)
 ![Go](https://img.shields.io/badge/Go-1.27-00ADD8)
@@ -29,22 +29,19 @@ built into its foundation.**
 
 </div>
 
-> [!NOTE]
-> **The name.** In botany, the calyx is the ring of sepals that protects a flower while it is a
-> bud. Calyx wants to be that protective layer around a WhatsApp number: its pacing and its guard
-> against duplicate sends keep the number away from the patterns that look like spam. Nobody likes
-> spam, and it is against the policies of WhatsApp and Meta, and against ours too.
+**The name.** In botany, the calyx is the ring of sepals that protects a flower while it is a
+bud. Calyx wants to be that protective layer around a WhatsApp number: its pacing and its guard
+against duplicate sends keep the number away from the patterns that look like spam. Calyx is not
+a tool for spam. The core enforces minimum delays and human-like pacing, and **NO OPTION DISABLES
+THEM.** Nobody likes spam, and it is against the policies of WhatsApp and Meta, and against ours
+too.
 
 > [!WARNING]
 > WhatsApp Web support uses an unofficial client. Using it is against WhatsApp's Terms of Service,
 > and WhatsApp can ban the number. The pacing rules of Calyx lower that risk; nothing removes it.
 > The Meta Cloud API provider is the official way.
 
-> [!IMPORTANT]
-> Calyx is not a tool for spam. It enforces minimum delays and human-like pacing in the core,
-> and **NO OPTION DISABLES THEM.**
-
-**Status: version 0.1.0, alpha.** Every part works and has its tests, and I checked the core, the
+**Status: version 0.2.0, alpha.** Every part works and has its tests, and I checked the core, the
 backend and the panel by hand. The API can still change before version 1.0, but I will try to
 keep it as it is, and I do not expect big changes.
 
@@ -57,9 +54,11 @@ keep it as it is, and I do not expect big changes.
 - [Installation](#installation)
 - [Update to the latest version](#update-to-the-latest-version)
 - [Connect your software](#connect-your-software)
+- [API docs](#api-docs)
 - [Types of instance](#types-of-instance)
 - [Real multi-tenancy](#real-multi-tenancy)
 - [Calyx and Evolution API](#calyx-and-evolution-api)
+- [Frequently asked questions](#frequently-asked-questions)
 - [Support Calyx](#support-calyx)
 - [Contributing](#contributing)
 - [License](#license)
@@ -94,8 +93,8 @@ before, and WhatsApp keeps the history of the chats.
 The official Meta Cloud API is also available in Calyx. **It should be the way for medium and
 large companies**: those with an IT team, or with many sends every day.
 
-> **Meta Cloud API:** works for replies. Message templates (needed to start a conversation, for
-> example a reminder) are planned.
+> **Meta Cloud API:** not finished. The provider is not verified with a real Meta account yet.
+> Message templates (needed to start a conversation, for example a reminder) are planned.
 
 The rules against spam live in the core, so no client can turn them off.
 
@@ -131,6 +130,8 @@ The rules against spam live in the core, so no client can turn them off.
 ✅ **Install only what you use.** Run the core alone from your own backend. Add the backend and the panel when you need users and tenants.
 
 ✅ **Your data stays with you.** Calyx runs on your server, and the backend stores no message content.
+
+✅ **Up to date, always.** Calyx tries to follow each new version of its dependencies: whatsmeow, Go, gRPC, PostgreSQL, React and the others. Each update goes in only after all the tests pass. So a fix for a change in WhatsApp, or for a security problem, reaches you soon.
 
 </td>
 </tr>
@@ -357,7 +358,7 @@ an API key. No plugin and no extra server.
 **🌐 HTTP and OpenAPI**
 
 The public API at `/api/v1`, for any language that can make an HTTP request. The panel shows its
-reference at `/docs`.
+reference at `/docs` (see [API docs](#api-docs)).
 
 </td>
 <td width="33%" valign="top">
@@ -432,6 +433,33 @@ Only the types come from a generator (from the `.proto` files and the OpenAPI do
 behaviour is written by hand. For a language with no SDK, you can run a generic generator on the
 OpenAPI document of the backend. That client works, but you must write these rules yourself.
 
+## API docs
+
+The API docs come with Calyx. Every installation with the frontend has them at `/docs`, for
+example `http://localhost:8080/docs`. In the panel, open **Developers → API docs**.
+
+> [!TIP]
+> **Use the API docs of your own installation.** Your backend makes the docs, so they always match
+> the version that you run. When you update Calyx, the docs change with it. A copy on another
+> site can describe a different version.
+
+<p align="center">
+  <img src="./docs/assets/api-docs.png" width="900" alt="The API docs page of Calyx: the groups of operations in the sidebar on the left, the operation 'Send one text message' with its errors, parameters and headers in the centre, and an example request with curl and an example answer on the right.">
+</p>
+
+The page shows:
+
+- **How to connect**: the addresses of the HTTP API, the OpenAPI document and the MCP server of
+  your installation, and the official SDKs.
+- **Start here**: the first steps, from the API key to the first message.
+- **The API reference**: each operation, with its parameters, its answers and its errors, and an
+  example request in many languages.
+
+The page needs a login, and shows only the operations that your role can call. The OpenAPI
+document at `/openapi.json` has every operation and needs no login. Give it to a generator or to
+a tool such as Postman.
+The screenshot uses example data.
+
 ## Types of instance
 
 | Type | Best for | What it does not do |
@@ -497,6 +525,42 @@ So some choices are different (checked on 2026-11-25):
 | The WhatsApp connection | Only in the core, behind the gRPC contract. The backend, the API keys, the users and the alerts do not depend on it. | One Node.js application, with its API and its WhatsApp connection (Baileys) in the same program. |
 | Webhooks | Each event can go to its own URL. | One URL for each instance. `webhook_by_events` adds the event name to the end of that URL. |
 | Multi-tenant | Organizations, clients and client users (see [Real multi-tenancy](#real-multi-tenancy)). | "Complete isolation per instance, with independent authentication". |
+
+## Frequently asked questions
+
+**What is Calyx?**
+Calyx is a self-hosted WhatsApp API, also called a WhatsApp gateway. It connects WhatsApp numbers
+to your software through WhatsApp Web or through the official Meta Cloud API. It runs on your own
+server.
+
+**Is Calyx free?**
+Yes. Calyx is open source: the core, the backend and the panel use the AGPL-3.0 license, and the
+SDKs use the Apache-2.0 license. Multi-tenancy is in the open source edition too.
+
+**Can WhatsApp ban my number?**
+Yes. WhatsApp Web support uses an unofficial client, and WhatsApp can ban a number that uses it.
+The pacing of Calyx lowers that risk, but nothing removes it. The Meta Cloud API is the official
+way.
+
+**Does Calyx work with the official WhatsApp Business API?**
+Not yet: this support is not finished. Calyx has a provider for the Meta Cloud API, and your
+program sends in the same way as with WhatsApp Web. The provider is not verified with a real Meta
+account yet, and message templates are planned.
+
+**Is Calyx an alternative to Evolution API?**
+Calyx has a different focus: pacing that no option turns off, and a WhatsApp connection that lives
+only in the core. See [Calyx and Evolution API](#calyx-and-evolution-api).
+
+**Can I use Calyx for mass marketing?**
+No. Calyx is for messages that people expect, such as reminders and replies. The core paces every
+message, also in bulk jobs, and no option turns this off.
+
+**Can an AI agent use Calyx?**
+Yes. The backend has an MCP server at `/mcp`. An AI agent that supports MCP manages the instances
+and sends messages with an API key.
+
+**Where are the API docs?**
+In your own installation, at `/docs`. See [API docs](#api-docs).
 
 ## Support Calyx
 

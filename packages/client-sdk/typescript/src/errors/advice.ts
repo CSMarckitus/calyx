@@ -7,11 +7,7 @@ import type { BackendErrorCode, ClientErrorCode, CoreErrorCode } from "./codes.j
 // do_not_retry: change the request or the setup first.
 // unknown: the SDK has no advice.
 export type RetryAdvice =
-  | "retry_now"
-  | "retry_later"
-  | "check_if_sent"
-  | "do_not_retry"
-  | "unknown";
+  "retry_now" | "retry_later" | "check_if_sent" | "do_not_retry" | "unknown";
 
 // Each map is exhaustive: tsc fails when a contract adds a code without a row.
 export const backendAdvice: Record<BackendErrorCode, RetryAdvice> = {

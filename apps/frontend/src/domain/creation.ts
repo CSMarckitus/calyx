@@ -1,7 +1,5 @@
 export type CreationProblem =
-  | "whatsapp_web_not_allowed"
-  | "whatsapp_web_not_acknowledged"
-  | "quota_exceeded";
+  "whatsapp_web_not_allowed" | "whatsapp_web_not_acknowledged" | "quota_exceeded";
 
 type Org = {
   whatsapp_web_allowed: boolean;

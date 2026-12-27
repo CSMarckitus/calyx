@@ -22,8 +22,7 @@ type Names<E, Prefix extends string> =
 export type InstanceStatusName = Names<typeof InstanceStatus, "INSTANCE_STATUS_"> | (string & {});
 export type BulkJobStatusName = Names<typeof BulkJobStatus, "BULK_JOB_STATUS_"> | (string & {});
 export type MessageDeliveryStatusName =
-  | Lowercase<Names<typeof MessageDeliveryStatus, "MESSAGE_DELIVERY_STATUS_">>
-  | (string & {});
+  Lowercase<Names<typeof MessageDeliveryStatus, "MESSAGE_DELIVERY_STATUS_">> | (string & {});
 
 export type ConnectionUpdateData = Omit<ConnectionUpdate, "status"> & {
   status: InstanceStatusName;

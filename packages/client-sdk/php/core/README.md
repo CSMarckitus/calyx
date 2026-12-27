@@ -3,7 +3,7 @@
 A PHP client for the gRPC API of the Calyx core. It makes the 12 calls of the core and reads its
 event stream.
 
-Status: version 0.1.0, early alpha. The package is not on Packagist.
+Status: version 0.2.0, early alpha. The package is not on Packagist.
 
 Caution: the SDK does not make the number safe from a ban. WhatsApp Web is an unofficial
 integration, and its use is against the Terms of Service of WhatsApp. The core enforces delays
@@ -24,7 +24,7 @@ only access control. The core serves no TLS. TLS needs a proxy in front of the c
 |---|---|
 | PHP 8.3 or later | Tested on PHP 8.3. The test image uses the Alpine `php83` packages. |
 | `ext-grpc` | A native extension. See section 2. |
-| `calyx/client-sdk` 0.1.0 | The backend client. This package uses its error and event classes. |
+| `calyx/client-sdk` 0.2.0 | The backend client. This package uses its error and event classes. |
 | `grpc/grpc` `~1.84.1`, `google/protobuf` `~4.33.6`, `google/common-protos` `~4.15.0` | See "Versions" below. |
 
 ## 2. Install
@@ -42,9 +42,9 @@ Composer refuses the install without `ext-grpc`. Install the extension first.
 
 ### The package
 
-The core package requires `calyx/client-sdk` 0.1.0. Neither package is published, so add both
+The core package requires `calyx/client-sdk` 0.2.0. Neither package is published, so add both
 packages to the Composer repositories of your program. Both `composer.json` files have the
-version `0.1.0`.
+version `0.2.0`.
 
 1. Add a `path` repository for each package. The paths are relative to your program:
 
@@ -60,7 +60,7 @@ version `0.1.0`.
    Or put the zip of the client (`composer archive` in `packages/client-sdk/php/client`) in a
    folder, and use `{"type": "artifact", "url": "<folder>"}` for the client. An `artifact`
    repository needs the PHP extension `zip`.
-2. Run `composer require calyx/client-sdk-core:0.1.0`.
+2. Run `composer require calyx/client-sdk-core:0.2.0`.
 
 Maintainers: the lock file of this package keeps a reference to `../client`. After a change of
 the client, run `docker/run.sh composer-core` in `packages/client-sdk/php`.

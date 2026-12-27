@@ -1,6 +1,6 @@
 {
   "name": "calyx-monorepo",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Self-hosted integration engine for WhatsApp, through WhatsApp Web (whatsmeow) or the Meta WhatsApp Business Cloud API.",
   "license": "AGPL-3.0-only",
@@ -36,6 +36,6 @@
     "version:test": "node --test scripts/version.test.ts"
   },
   "devDependencies": {
-    "turbo": "^2.8.17"
+    "turbo": "^2.11.17"
   }
 }

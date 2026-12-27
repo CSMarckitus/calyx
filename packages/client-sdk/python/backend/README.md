@@ -12,7 +12,7 @@ your program ◀──signed webhooks────────── Calyx core
 > of Service of WhatsApp. WhatsApp can ban a number, and no setup prevents a ban. Never send
 > unsolicited messages.
 
-Status: version 0.1.0, early alpha. The package is not on PyPI. The versions stay at `0.x` while
+Status: version 0.2.0, early alpha. The package is not on PyPI. The versions stay at `0.x` while
 the contracts change.
 
 | I want to... | Read |

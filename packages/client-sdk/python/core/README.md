@@ -11,7 +11,7 @@ your program ──gRPC──▶ Calyx core ──▶ WhatsApp        (one priva
 > of Service of WhatsApp. WhatsApp can ban a number, and no setup prevents a ban. Never send
 > unsolicited messages. The core always applies its delays, also to a direct call.
 
-Status: version 0.1.0, early alpha. The package is not on PyPI. The versions stay at `0.x` while
+Status: version 0.2.0, early alpha. The package is not on PyPI. The versions stay at `0.x` while
 the contracts change.
 
 ## When to use it

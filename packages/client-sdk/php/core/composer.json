@@ -2,12 +2,12 @@
     "name": "calyx/client-sdk-core",
     "description": "PHP client for the Calyx core gRPC API.",
     "type": "library",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "license": "Apache-2.0",
     "require": {
         "php": ">=8.3",
         "ext-grpc": "*",
-        "calyx/client-sdk": "0.1.0",
+        "calyx/client-sdk": "0.2.0",
         "grpc/grpc": "~1.84.1",
         "google/protobuf": "~4.33.6",
         "google/common-protos": "~4.15.0"

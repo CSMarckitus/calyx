@@ -48,7 +48,8 @@ export default defineConfig({
       : lanes.map((l, i) => ({
           // Each preview proxies /api and /healthz to the backend of its lane (CALYX_API).
           // Playwright starts the servers one after the other, so only the first one builds.
-          command: `${i === 0 ? "pnpm exec vite build && " : ""}pnpm exec vite preview --port ${l.previewPort}`,
+          // Vite 8.4 refuses a second preview of the same project; --bypass-lock allows one for each lane.
+          command: `${i === 0 ? "pnpm exec vite build && " : ""}pnpm exec vite preview --bypass-lock --port ${l.previewPort}`,
           url: `http://localhost:${l.previewPort}/version.json`,
           reuseExistingServer: false,
           timeout: 120_000,

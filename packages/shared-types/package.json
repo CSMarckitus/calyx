@@ -1,6 +1,6 @@
 {
   "name": "@calyx/shared-types",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Proto files of the Calyx core API, their generated Go module, and the OpenAPI document of the backend.",
   "license": "Apache-2.0",
   "author": "CSMarckitus <88045486+CSMarckitus@users.noreply.github.com>",

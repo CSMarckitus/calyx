@@ -4,7 +4,7 @@ A client for the HTTP API of the Calyx backend, for Visual Basic 6 programs (for
 You add its source files to your VB6 project. A form sends a WhatsApp message and the window
 stays responsive.
 
-Status: version 0.1.0, early alpha. Not published. The author ran the SDK on Windows on
+Status: version 0.2.0, early alpha. Not published. The author ran the SDK on Windows on
 2026-11-25, and the checks pass.
 
 | You want to | Read |
@@ -122,7 +122,7 @@ Use only these names. Your program can use them in later versions of 0.x too.
 | `CalyxRetry` | enum | `calyxRetryUnknown`, `calyxRetryNow`, `calyxRetryLater`, `calyxRetryCheckIfSent`, `calyxRetryDoNotRetry`. |
 | `CALYX_CODE_*` | constants | The error codes, for example `CALYX_CODE_SEND_IN_PROGRESS`. |
 | `CALYX_OP_*` | constants | The operation names, for example `CALYX_OP_SEND_MESSAGE`. |
-| `CALYX_SDK_VERSION` | constant | The version of the SDK, `"0.1.0"`. |
+| `CALYX_SDK_VERSION` | constant | The version of the SDK, `"0.2.0"`. |
 
 The other public names are internal. They are public only because a VB6 class cannot call a
 `Private` function of a module. Do not call them, because they can change in any version. For

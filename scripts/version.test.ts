@@ -29,12 +29,14 @@ describe("version script", () => {
   after(() => rmSync(root, { recursive: true, force: true }));
 
   // Each test starts from a fresh copy of the real files, so the tests do not depend on each other.
+  // The copies get version 0.1.0, so the tests do not depend on the real version either.
   function fresh(): void {
     for (const file of copies.map((c) => c.file)) {
       mkdirSync(dirname(join(root, file)), { recursive: true });
       cpSync(join(repo, file), join(root, file));
     }
     setRoot("0.1.0");
+    sync(root);
   }
 
   test("sync writes the root version into every copy", () => {

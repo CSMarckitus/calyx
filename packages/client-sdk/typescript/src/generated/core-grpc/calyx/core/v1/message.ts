@@ -388,7 +388,7 @@ export const SendPlainTextRequest: MessageFns<SendPlainTextRequest> = {
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): SendPlainTextRequest {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const reader = "tag" in input && "skip" in input ? input : new BinaryReader(input);
     const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
     if (previousRecursionDepth >= 100) {
       throw new globalThis.Error("protobuf decode recursion limit exceeded");
@@ -507,7 +507,7 @@ export const SendPlainTextResponse: MessageFns<SendPlainTextResponse> = {
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): SendPlainTextResponse {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const reader = "tag" in input && "skip" in input ? input : new BinaryReader(input);
     const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
     if (previousRecursionDepth >= 100) {
       throw new globalThis.Error("protobuf decode recursion limit exceeded");
@@ -596,7 +596,7 @@ export const IntRange: MessageFns<IntRange> = {
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): IntRange {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const reader = "tag" in input && "skip" in input ? input : new BinaryReader(input);
     const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
     if (previousRecursionDepth >= 100) {
       throw new globalThis.Error("protobuf decode recursion limit exceeded");
@@ -684,7 +684,7 @@ export const BulkPacing: MessageFns<BulkPacing> = {
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): BulkPacing {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const reader = "tag" in input && "skip" in input ? input : new BinaryReader(input);
     const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
     if (previousRecursionDepth >= 100) {
       throw new globalThis.Error("protobuf decode recursion limit exceeded");
@@ -805,7 +805,7 @@ export const SendBulkSameMessageRequest: MessageFns<SendBulkSameMessageRequest> 
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): SendBulkSameMessageRequest {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const reader = "tag" in input && "skip" in input ? input : new BinaryReader(input);
     const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
     if (previousRecursionDepth >= 100) {
       throw new globalThis.Error("protobuf decode recursion limit exceeded");
@@ -944,7 +944,7 @@ export const PlainTextPayload: MessageFns<PlainTextPayload> = {
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): PlainTextPayload {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const reader = "tag" in input && "skip" in input ? input : new BinaryReader(input);
     const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
     if (previousRecursionDepth >= 100) {
       throw new globalThis.Error("protobuf decode recursion limit exceeded");
@@ -1052,7 +1052,7 @@ export const SendBulkCustomMessagesRequest: MessageFns<SendBulkCustomMessagesReq
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): SendBulkCustomMessagesRequest {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const reader = "tag" in input && "skip" in input ? input : new BinaryReader(input);
     const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
     if (previousRecursionDepth >= 100) {
       throw new globalThis.Error("protobuf decode recursion limit exceeded");
@@ -1232,7 +1232,7 @@ export const BulkJob: MessageFns<BulkJob> = {
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): BulkJob {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const reader = "tag" in input && "skip" in input ? input : new BinaryReader(input);
     const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
     if (previousRecursionDepth >= 100) {
       throw new globalThis.Error("protobuf decode recursion limit exceeded");
@@ -1527,7 +1527,7 @@ export const GetBulkJobRequest: MessageFns<GetBulkJobRequest> = {
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): GetBulkJobRequest {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const reader = "tag" in input && "skip" in input ? input : new BinaryReader(input);
     const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
     if (previousRecursionDepth >= 100) {
       throw new globalThis.Error("protobuf decode recursion limit exceeded");
@@ -1600,7 +1600,7 @@ export const GetBulkJobsRequest: MessageFns<GetBulkJobsRequest> = {
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): GetBulkJobsRequest {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const reader = "tag" in input && "skip" in input ? input : new BinaryReader(input);
     const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
     if (previousRecursionDepth >= 100) {
       throw new globalThis.Error("protobuf decode recursion limit exceeded");
@@ -1673,7 +1673,7 @@ export const GetBulkJobsResponse: MessageFns<GetBulkJobsResponse> = {
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): GetBulkJobsResponse {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const reader = "tag" in input && "skip" in input ? input : new BinaryReader(input);
     const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
     if (previousRecursionDepth >= 100) {
       throw new globalThis.Error("protobuf decode recursion limit exceeded");
@@ -1740,7 +1740,7 @@ export const CancelBulkJobRequest: MessageFns<CancelBulkJobRequest> = {
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): CancelBulkJobRequest {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const reader = "tag" in input && "skip" in input ? input : new BinaryReader(input);
     const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
     if (previousRecursionDepth >= 100) {
       throw new globalThis.Error("protobuf decode recursion limit exceeded");
@@ -2042,8 +2042,8 @@ export type Exact<P, I> = P extends Builtin ? P
     & { [K in Exclude<keyof I, KeysOfUnion<P>>]: never };
 
 function toTimestamp(date: Date): Timestamp {
-  const seconds = Math.trunc(date.getTime() / 1_000);
-  const nanos = (date.getTime() % 1_000) * 1_000_000;
+  const seconds = Math.floor(date.getTime() / 1_000);
+  const nanos = (((date.getTime() % 1_000) + 1_000) % 1_000) * 1_000_000;
   return { seconds, nanos };
 }
 

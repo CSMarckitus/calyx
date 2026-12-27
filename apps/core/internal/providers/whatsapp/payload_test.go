@@ -207,11 +207,11 @@ func TestThePairingCodeUsesTheEntry(t *testing.T) {
 	p := newProvider(t, "DEVICE_IDENTITY_FIREFOX_LINUX", "es-ES")
 	var gotType whatsmeow.PairClientType
 	var gotText string
-	p.pairPhone = func(ctx context.Context, phone string, clientType whatsmeow.PairClientType, text string) (string, error) {
+	p.pairPhone = func(ctx context.Context, phone string, _ bool, clientType whatsmeow.PairClientType, text string) (string, error) {
 		gotType, gotText = clientType, text
 		return "ABCD-EFGH", nil
 	}
-	code, err := p.requestPairingCode(context.Background(), "34600111222")
+	code, err := p.requestPairingCode(context.Background(), "34600111222", true)
 	if err != nil || code != "ABCD-EFGH" {
 		t.Fatalf("got %q %v", code, err)
 	}
@@ -219,11 +219,11 @@ func TestThePairingCodeUsesTheEntry(t *testing.T) {
 		t.Errorf("PairPhone got %q %q", gotType, gotText)
 	}
 
-	p.pairPhone = func(context.Context, string, whatsmeow.PairClientType, string) (string, error) {
+	p.pairPhone = func(context.Context, string, bool, whatsmeow.PairClientType, string) (string, error) {
 		// A new error, as WhatsApp's answer gives: errors.Is compares the code and the text.
 		return "", fmt.Errorf("companion_hello: %w", &whatsmeow.IQError{Code: 400, Text: "bad-request"})
 	}
-	_, err = p.requestPairingCode(context.Background(), "34600111222")
+	_, err = p.requestPairingCode(context.Background(), "34600111222", true)
 	if calyxerr.CodeOf(err) != codes.FailedPrecondition ||
 		!strings.Contains(err.Error(), "WhatsApp refused the request for a pairing code. Check the phone number. "+
 			"If it is correct, choose another device identity than Firefox (Linux).") {

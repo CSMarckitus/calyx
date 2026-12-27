@@ -30,8 +30,9 @@ const settings = {
 } as const;
 
 // The languages of the Calyx SDKs that Scalar supports. Go has one client (native), so it stays.
-// The keys are checked against @scalar/types 0.32.0. A Scalar upgrade can rename them.
+// The keys are checked against @scalar/types 0.37.0. A Scalar upgrade can rename them or add new ones.
 const hiddenClients: NonNullable<ApiReferenceConfiguration["hiddenClients"]> = {
+  angular: true,
   c: true,
   clojure: true,
   csharp: true,

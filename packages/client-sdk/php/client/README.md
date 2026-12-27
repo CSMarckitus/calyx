@@ -3,7 +3,7 @@
 A PHP client for the HTTP API of the Calyx backend. It checks webhooks and reads events. It
 needs only `ext-curl`, `ext-json` and `ext-hash`, so it runs on shared hosting.
 
-Status: version 0.1.0, early alpha. The package is not on Packagist. The versions stay at `0.x`
+Status: version 0.2.0, early alpha. The package is not on Packagist. The versions stay at `0.x`
 while the contracts change.
 
 | You need | Notes |

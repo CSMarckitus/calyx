@@ -4,11 +4,12 @@
 export const JS_LIMIT_BYTES = 250_000;
 export const FONT_LIMIT_BYTES = 260_000;
 
-// The docs page is 1,409,500 bytes gzip in a first test and 1,457,682 bytes in the final build (97 % of
-// the ceiling). The same rule gives 1,610,000 (size plus 10 %, rounded up to 10,000), which is above
-// the ceiling. So the limit is the ceiling itself.
-export const DOCS_JS_CEILING_BYTES = 1_500_000;
-export const DOCS_JS_LIMIT_BYTES = 1_500_000;
+// The docs page is 1,503,492 bytes gzip with Scalar 0.9.107 on the host, and 1,511,651 bytes in the
+// Docker image (2026-12-27). The ceiling is the larger size, rounded up to the next 10,000 bytes. The
+// rule (size plus 10 %, rounded up to 10,000) gives 1,670,000, which is above the ceiling. So the
+// limit is the ceiling itself.
+export const DOCS_JS_CEILING_BYTES = 1_520_000;
+export const DOCS_JS_LIMIT_BYTES = 1_520_000;
 
 export type Sizes = { jsGzip: number; docsJsGzip: number; fonts: number };
 

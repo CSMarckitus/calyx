@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "calyx-client-sdk"
 # src/calyx_client_sdk/_version.py has the same value. A test compares them.
-version = "0.1.0"
+version = "0.2.0"
 description = "Python client for the Calyx backend API, with webhook checks."
 readme = "README.md"
 license = "Apache-2.0"

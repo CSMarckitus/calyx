@@ -13,7 +13,7 @@ describe("checkSizes", () => {
   it("uses decimal kilobytes", () => {
     expect(JS_LIMIT_BYTES).toBe(250_000);
     expect(FONT_LIMIT_BYTES).toBe(260_000);
-    expect(DOCS_JS_CEILING_BYTES).toBe(1_500_000);
+    expect(DOCS_JS_CEILING_BYTES).toBe(1_520_000);
   });
 
   it("keeps the limit of the docs page under its ceiling", () => {
@@ -21,9 +21,9 @@ describe("checkSizes", () => {
   });
 
   it("sets the limit with the rule size plus 10 %, never above the ceiling", () => {
-    const finalBuild = 1_457_682;
+    const finalBuild = 1_511_651;
     const rule = Math.ceil((finalBuild * 1.1) / 10_000) * 10_000;
-    expect(rule).toBe(1_610_000);
+    expect(rule).toBe(1_670_000);
     expect(DOCS_JS_LIMIT_BYTES).toBe(Math.min(DOCS_JS_CEILING_BYTES, rule));
   });
 

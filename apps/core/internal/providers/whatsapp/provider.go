@@ -60,7 +60,9 @@ type Provider struct {
 	loc      locale.Locale
 	hasEntry bool
 	// Asks WhatsApp for a pairing code. Tests replace it, because the real one needs WhatsApp.
-	pairPhone func(ctx context.Context, phone string, clientType whatsmeow.PairClientType, text string) (string, error)
+	pairPhone func(ctx context.Context, phone string, showPush bool, clientType whatsmeow.PairClientType, text string) (string, error)
+	// Carries ForceManualRefresh of each request of the phone for a new pairing code to Pair.
+	codeRefresh chan bool
 	// Opens the socket of a client in Connect. Tests replace it, because the real one needs WhatsApp.
 	connectClient func(ctx context.Context, client *whatsmeow.Client) error
 	// Closes the socket of a client in Destroy. Tests replace it to see the order of the close.
@@ -94,26 +96,27 @@ type Provider struct {
 func New(row engine.InstanceRow, hooks engine.ProviderHooks, db *sql.DB, container *sqlstore.Container) *Provider {
 	life, endOfLife := context.WithCancel(context.Background())
 	p := &Provider{
-		life:       life,
-		endOfLife:  endOfLife,
-		instanceID: row.ID,
-		name:       row.Name,
-		sendOnly:   row.IsSendOnly,
-		db:         db,
-		container:  container,
-		hooks:      hooks,
-		log:        slog.With("instance", row.Name),
-		deviceJID:  row.DeviceJID,
-		status:     corev1.InstanceStatus_INSTANCE_STATUS_DISCONNECTED,
-		changed:    make(chan struct{}),
+		life:        life,
+		endOfLife:   endOfLife,
+		instanceID:  row.ID,
+		name:        row.Name,
+		sendOnly:    row.IsSendOnly,
+		db:          db,
+		container:   container,
+		hooks:       hooks,
+		log:         slog.With("instance", row.Name),
+		deviceJID:   row.DeviceJID,
+		status:      corev1.InstanceStatus_INSTANCE_STATUS_DISCONNECTED,
+		changed:     make(chan struct{}),
+		codeRefresh: make(chan bool, 1),
 	}
 	entry, hasEntry := deviceEntries[corev1.DeviceIdentity(corev1.DeviceIdentity_value[row.DeviceIdentity])]
 	loc, err := locale.Parse(row.Locale)
 	if hasEntry && err == nil {
 		p.entry, p.loc, p.hasEntry = entry, loc, true
 	}
-	p.pairPhone = func(ctx context.Context, phone string, clientType whatsmeow.PairClientType, text string) (string, error) {
-		return p.currentClient().PairPhone(ctx, phone, true, clientType, text)
+	p.pairPhone = func(ctx context.Context, phone string, showPush bool, clientType whatsmeow.PairClientType, text string) (string, error) {
+		return p.currentClient().PairPhone(ctx, phone, showPush, clientType, text)
 	}
 	p.connectClient = func(ctx context.Context, client *whatsmeow.Client) error { return client.ConnectContext(ctx) }
 	p.disconnectClient = (*whatsmeow.Client).Disconnect
@@ -262,11 +265,17 @@ func (p *Provider) accept() bool {
 	return p.accepted
 }
 
-// Pair links a new device. onCode receives every QR code, or the one pairing code.
+// Pair links a new device. onCode receives every QR code, or each pairing code: the first one, and
+// a new one when the phone asks for it.
 func (p *Provider) Pair(ctx context.Context, method engine.PairingMethod, onCode func(string)) error {
 	p.mu.Lock()
 	p.pairing, p.dropped = true, false
 	p.mu.Unlock()
+	// A request left from an earlier pairing does not belong to this one.
+	select {
+	case <-p.codeRefresh:
+	default:
+	}
 	defer func() {
 		p.mu.Lock()
 		p.pairing = false
@@ -292,6 +301,16 @@ func (p *Provider) Pair(ctx context.Context, method engine.PairingMethod, onCode
 		case <-ctx.Done():
 			client.Disconnect()
 			return ctx.Err()
+		case force := <-p.codeRefresh:
+			if method.QR || !askedForCode {
+				continue // only a pairing code that the person has can be refreshed
+			}
+			code, err := p.refreshPairingCode(ctx, method.PhoneNumber, force)
+			if err != nil {
+				client.Disconnect()
+				return err
+			}
+			onCode(code)
 		case item, open := <-qrChannel:
 			if !open {
 				return calyxerr.New(codes.Unavailable, "The pairing was interrupted.")
@@ -303,7 +322,7 @@ func (p *Provider) Pair(ctx context.Context, method engine.PairingMethod, onCode
 			case item.Event == whatsmeow.QRChannelEventCode && !askedForCode:
 				// With a pairing code, the first QR only says the socket is ready to ask for it.
 				askedForCode = true
-				code, err := p.requestPairingCode(ctx, method.PhoneNumber)
+				code, err := p.requestPairingCode(ctx, method.PhoneNumber, true)
 				if err != nil {
 					client.Disconnect()
 					return err
@@ -346,13 +365,13 @@ func pairingEnd(item whatsmeow.QRChannelItem, disconnected bool) error {
 }
 
 // requestPairingCode asks WhatsApp for the pairing code, with the device identity of the instance.
-func (p *Provider) requestPairingCode(ctx context.Context, phone string) (string, error) {
+func (p *Provider) requestPairingCode(ctx context.Context, phone string, showPush bool) (string, error) {
 	entry := p.entry
 	if !p.hasEntry {
 		// The engine always gives a pairing an identity; this keeps the label of before.
 		entry = deviceEntry{Text: "Chrome (Linux)", PairType: whatsmeow.PairClientChrome}
 	}
-	code, err := p.pairPhone(ctx, phone, entry.PairType, entry.Text)
+	code, err := p.pairPhone(ctx, phone, showPush, entry.PairType, entry.Text)
 	if errors.Is(err, whatsmeow.ErrIQBadRequest) {
 		// WhatsApp gives no reason: a bad phone number and a refused label get the same answer.
 		return "", calyxerr.New(codes.FailedPrecondition, "WhatsApp refused the request for a pairing code. "+
@@ -362,6 +381,16 @@ func (p *Provider) requestPairingCode(ctx context.Context, phone string) (string
 		return "", calyxerr.New(codes.FailedPrecondition, "Could not generate the pairing code: %v", err)
 	}
 	return code, nil
+}
+
+// refreshPairingCode answers a request of the phone for a new pairing code. With force, WhatsApp
+// wants the person to ask for the code, so the pairing ends and the person starts it again.
+func (p *Provider) refreshPairingCode(ctx context.Context, phone string, force bool) (string, error) {
+	if force {
+		return "", calyxerr.New(codes.DeadlineExceeded, "WhatsApp asks for a new pairing code. Start the pairing again.")
+	}
+	// The phone asked for this code itself, so a notification on it would only disturb.
+	return p.requestPairingCode(ctx, phone, false)
 }
 
 // finishPairing stores which device belongs to the instance and waits for the session, which
@@ -393,6 +422,17 @@ func (p *Provider) handleEvent(evt any) {
 		if !p.sendOnly {
 			for _, status := range MessageStatuses(e, p.altOf) {
 				p.emit("message.status", status)
+			}
+		}
+	case *waevents.PairCodeRefresh:
+		p.mu.Lock()
+		pairing := p.pairing
+		p.mu.Unlock()
+		if pairing {
+			// Never block the event handler of whatsmeow: one waiting request is enough.
+			select {
+			case p.codeRefresh <- e.ForceManualRefresh:
+			default:
 			}
 		}
 	}

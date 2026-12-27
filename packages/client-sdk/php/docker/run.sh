@@ -139,12 +139,12 @@ archive-check)
     }
     composer archive --format=zip --dir=/tmp/dist --no-interaction
     (cd ../core && composer archive --format=zip --dir=/tmp/dist --no-interaction)
-    check_zip /tmp/dist/calyx-client-sdk-0.1.0.zip src/Generated/
-    check_zip /tmp/dist/calyx-client-sdk-core-0.1.0.zip generated/Calyx/Core/V1/
+    check_zip /tmp/dist/calyx-client-sdk-0.2.0.zip src/Generated/
+    check_zip /tmp/dist/calyx-client-sdk-core-0.2.0.zip generated/Calyx/Core/V1/
     mkdir /tmp/app
     cd /tmp/app
     echo "{\"repositories\":[{\"type\":\"artifact\",\"url\":\"/tmp/dist\"}],\"minimum-stability\":\"stable\"}" > composer.json
-    composer require calyx/client-sdk-core:0.1.0 --no-interaction --no-progress --ignore-platform-req=ext-grpc
+    composer require calyx/client-sdk-core:0.2.0 --no-interaction --no-progress --ignore-platform-req=ext-grpc
     php -r "require \"vendor/autoload.php\"; echo Calyx\\Client\\Version::SDK, \"\\n\"; var_dump(class_exists(Calyx\\Core\\V1\\Event::class), class_exists(GPBMetadata\\Calyx\\Core\\V1\\Event::class));"
   '
   ;;
