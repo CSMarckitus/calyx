@@ -139,12 +139,17 @@ The rules against spam live in the core, so no client can turn them off.
 
 ## The layers
 
+In Calyx, use only what you need. Choose the layers that fit your project:
+
+- **Only the core**, if you have your own backend. Your software calls the core over gRPC.
+- **The core and the backend**, for an HTTP API with users, API keys and mail alerts.
+- **The core, the backend and the frontend**, to also manage everything from a web panel.
+
 <p align="center">
   <img src="./docs/assets/layers.svg" width="820" alt="Three rings: the core in the centre, the backend around it, and the ways in outside. A client SDK connects to the backend over HTTP, or to the core alone over gRPC. The core connects to WhatsApp Web or the Meta Cloud API.">
 </p>
 
-Each ring works without the rings outside it, and does not pay for features it does not use. A
-core client calls the core over gRPC, with no backend.
+Each ring works without the rings outside it, and does not pay for features it does not use.
 
 > [!IMPORTANT]
 > **A change in WhatsApp touches only the core.** whatsmeow and the Meta Cloud API live only in the
@@ -501,11 +506,10 @@ The technical documents and the command line use the short names "operator" and 
 WhatsApp API, with many integrations. Calyx does not try to replace it: each project has its own
 focus.
 
-Calyx and Evolution API both use WhatsApp Web through an unofficial client, and an external
-integration of this kind is against the Terms of Service of WhatsApp. Beyond that, Calyx tries
-not to break anything more. It does not help at any price: it protects people from spammers and
-from any misuse. That misuse deserves a penalty, and neither WhatsApp nor any other program
-should allow it. A tool must always work within limits. So Calyx focuses on two things:
+Calyx and Evolution API both use WhatsApp Web through an unofficial client. An external
+integration of this kind is against the Terms of Service of WhatsApp. This is the only rule that
+Calyx breaks. Calyx does not help anyone to send messages at any cost. Its core makes spam and
+other misuse hard, with limits that nobody can turn off. So Calyx focuses on two things:
 
 - **Protection of both sides.** The core paces every message, and no option turns this off. This
   protects the number that sends, and also the people who get the messages: nobody gets a flood
