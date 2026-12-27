@@ -12,7 +12,14 @@ license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [{ name = "CSMarckitus", email = "88045486+CSMarckitus@users.noreply.github.com" }]
 requires-python = ">=3.12"
+keywords = ["whatsapp", "whatsapp-api", "calyx", "sdk", "api-client", "webhooks"]
 dependencies = ["httpcore2[asyncio]>=2.16,<3"]
+
+[project.urls]
+Homepage = "https://github.com/CSMarckitus/calyx"
+Documentation = "https://github.com/CSMarckitus/calyx/tree/main/packages/client-sdk/python/backend#readme"
+Issues = "https://github.com/CSMarckitus/calyx/issues"
+Changelog = "https://github.com/CSMarckitus/calyx/blob/main/CHANGELOG.md"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/calyx_client_sdk"]

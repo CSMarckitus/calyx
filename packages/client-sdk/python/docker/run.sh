@@ -2,7 +2,7 @@
 # Runs the Python tools in Docker. The Python tools are never installed on the host.
 # Usage: run.sh test [pytest arguments] | test-core [pytest arguments] | test-packaging
 #   | types | lint | format | readme-check | wheel-check | protoc | protoc-check
-#   | lock [uv arguments]
+#   | lock [uv arguments] | build | publish
 set -euo pipefail
 
 # The docker command can exist while its daemon does not run.
@@ -51,8 +51,8 @@ with_wheels() {
     $script" sh "$@"
 }
 
-# The image has the dependencies. --no-index makes pip fail when the lock file lacks one. The wheels
-# are not on PyPI, so --find-links gives pip their folder.
+# The image has the dependencies. --no-index makes pip fail when the lock file lacks one. The tests
+# use the wheels of this code, not the ones of PyPI, so --find-links gives pip their folder.
 install='pip install --quiet --user --no-index --find-links /tmp/dist'
 
 # This test downloads packages, so it takes more than the 10 s of another test.
@@ -179,7 +179,7 @@ protoc-check)
   ;;
 lock)
   # uv keeps the versions of the old lock files. To get newer versions: run.sh lock --upgrade
-  # calyx-client-sdk is not on PyPI, so uv must not look for it there.
+  # The lock is for the code of the repository, so uv must not take calyx-client-sdk from PyPI.
   run python-3.12 . sh -ec '
     compile() {
       output=$1
@@ -193,8 +193,39 @@ lock)
     compile docker/requirements-protoc.txt "$@" docker/requirements-protoc.in
   ' sh "${@:2}"
   ;;
+build)
+  # The files for PyPI go to python/dist. The old files go first, so no old version stays there.
+  run python-3.12 . sh -ec '
+    rm -rf dist
+    (cd backend && hatchling build -d ../dist)
+    (cd core && hatchling build -d ../dist)
+    ls dist
+  '
+  ;;
+publish)
+  # Caution: PyPI never accepts the same version two times. Check the version before you continue.
+  # The token comes from UV_PUBLISH_TOKEN, or from a prompt that does not show it. It is never an
+  # argument, so it does not go to the shell history or to the process list.
+  if [ -z "${UV_PUBLISH_TOKEN:-}" ]; then
+    read -rsp "PyPI token: " UV_PUBLISH_TOKEN
+    echo
+  fi
+  export UV_PUBLISH_TOKEN
+  "$0" build
+  # The core package requires the backend package, so the backend package goes first.
+  build python-3.12
+  docker run --rm \
+    --user "$(id -u):$(id -g)" \
+    --volume "$python_dir/dist:/dist:ro" \
+    --env HOME=/tmp \
+    --env UV_PUBLISH_TOKEN \
+    calyx-python-3.12 sh -ec '
+      uv publish /dist/calyx_client_sdk-[0-9]*
+      uv publish /dist/calyx_client_sdk_core-*
+    '
+  ;;
 *)
-  echo "Usage: run.sh test [pytest arguments] | test-core [pytest arguments] | test-packaging | types | lint | format | readme-check | wheel-check | protoc | protoc-check | lock [uv arguments]" >&2
+  echo "Usage: run.sh test [pytest arguments] | test-core [pytest arguments] | test-packaging | types | lint | format | readme-check | wheel-check | protoc | protoc-check | lock [uv arguments] | build | publish" >&2
   exit 2
   ;;
 esac

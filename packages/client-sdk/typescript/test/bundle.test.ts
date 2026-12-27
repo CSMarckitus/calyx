@@ -37,7 +37,7 @@ test("backend, webhooks and errors load no node: module and no gRPC code", async
 test("the core entry takes the browser file and loads no gRPC code", async () => {
   const result = await build({
     stdin: {
-      contents: 'import "@calyx/client-sdk/core";',
+      contents: 'import "@calyx-api/client-sdk/core";',
       resolveDir: process.cwd(),
       loader: "js",
     },

@@ -79,7 +79,7 @@ if (process.argv.includes("--check")) {
     }
     if (problems.length > 0) {
       console.error(
-        `src/generated is out of date. Run "pnpm --filter @calyx/client-sdk generate".\n${problems.join("\n")}`,
+        `src/generated is out of date. Run "pnpm --filter @calyx-api/client-sdk generate".\n${problems.join("\n")}`,
       );
       process.exitCode = 1;
     }

@@ -116,3 +116,7 @@ core, the backend, the panel and the client SDKs all use it.
 7. In `CHANGELOG.md`, move the lines of "Unreleased" to a new section with the version and the
    date. Then add the version to the links at the end of the file.
 8. Copy the new section of `CHANGELOG.md` to the notes of the release on GitHub.
+9. Publish the client SDKs:
+   - TypeScript: run `npm publish` in `packages/client-sdk/typescript`.
+   - Python: run `packages/client-sdk/python/docker/run.sh publish`.
+   - Go: follow "Release steps" in `packages/client-sdk/go/README.md`.

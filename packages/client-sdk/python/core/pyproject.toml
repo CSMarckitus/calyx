@@ -13,12 +13,19 @@ license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [{ name = "CSMarckitus", email = "88045486+CSMarckitus@users.noreply.github.com" }]
 requires-python = ">=3.12"
+keywords = ["whatsapp", "whatsapp-api", "calyx", "sdk", "api-client", "grpc"]
 dependencies = [
   "calyx-client-sdk==0.2.0",
   "googleapis-common-protos>=1.76,<2",
   "grpcio>=1.80,<2",
   "protobuf>=6.33.5,<8",
 ]
+
+[project.urls]
+Homepage = "https://github.com/CSMarckitus/calyx"
+Documentation = "https://github.com/CSMarckitus/calyx/tree/main/packages/client-sdk/python/core#readme"
+Issues = "https://github.com/CSMarckitus/calyx/issues"
+Changelog = "https://github.com/CSMarckitus/calyx/blob/main/CHANGELOG.md"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/calyx_client_sdk_core"]

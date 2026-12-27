@@ -227,7 +227,7 @@ test("the section shows the three items, the contract version and the people", a
   await expect(http.getByText("Official SDKs:", { exact: true })).toBeVisible();
   const both = "Backend and core client";
   for (const [language, name, kind] of [
-    ["TypeScript", "@calyx/client-sdk", both],
+    ["TypeScript", "@calyx-api/client-sdk", both],
     ["Go", "github.com/csmarckitus/calyx/packages/client-sdk/go", both],
     ["PHP", "calyx/client-sdk", "Backend client"],
     ["PHP", "calyx/client-sdk-core", "Core client"],

@@ -3,22 +3,20 @@
 A Go client for Calyx. It has the shared `calyx` package, the `webhook` package, the backend
 client and the core client.
 
-Status: version 0.1, early alpha. The module is not published. The versions stay at `0.x` while
-the contracts change.
+Status: version 0.2.0, early alpha. The module is on
+[pkg.go.dev](https://pkg.go.dev/github.com/csmarckitus/calyx/packages/client-sdk/go). The versions
+stay at `0.x` while the contracts change.
 
 ## 1. Install
 
-The module is `github.com/csmarckitus/calyx/packages/client-sdk/go`. Use it inside the
-repository only, until publication. The repository `go.work` file already lists it.
+The module needs Go 1.26 or later. In the folder of your Go module, run:
 
-Caution: set `GOPRIVATE` for direct `go` commands. Without it, Go asks the public module proxy
-for a module that is not there, and the command fails.
+```bash
+go get github.com/csmarckitus/calyx/packages/client-sdk/go@latest
+```
 
-1. Run `export GOPRIVATE='github.com/csmarckitus/*'`.
-2. Run `go test ./...` in `packages/client-sdk/go`.
-
-The `pnpm --filter @calyx/client-sdk-go` scripts set `GOPRIVATE` for you. The module needs
-Go 1.26 or later.
+In the Calyx repository, the `go.work` file already lists the module. Its tests read
+`packages/client-sdk/testdata`, so they run only in the repository.
 
 ## 2. Choose a client
 
@@ -468,16 +466,18 @@ backend and the core before you update the SDK.
 
 ### 6.7 Release steps
 
-The module is not published. When the author publishes the repository, follow these steps:
+The SDK and the shared types are two Go modules. Each module has its own tags, with the folder of
+the module before the version. `calyx.Version` comes from the root `package.json` (see
+"Change the product version" in `CONTRIBUTING.md`). For each version of the product:
 
-1. Remove the `replace` line from `packages/client-sdk/go/go.mod`.
-2. Tag `packages/shared-types/go/v0.1.0`.
-3. Set `calyx.Version` to the same version.
-4. Set the `require` of the SDK to that version, and tag `packages/client-sdk/go/v0.1.0`.
-5. Remove `GOPRIVATE` from the scripts.
-6. Decide how the tests that read `packages/client-sdk/testdata` behave outside the repository.
-   The module zip does not contain that folder.
-7. State the oldest backend and core that the SDK supports.
+1. If `packages/shared-types/go` changed, push the new code to GitHub.
+2. Tag that commit `packages/shared-types/go/vX.Y.Z`, and push the tag.
+3. In `packages/client-sdk/go`, run `go get github.com/csmarckitus/calyx/packages/shared-types/go@vX.Y.Z`.
+4. Commit the change of `go.mod` and `go.sum`, and push it to GitHub.
+5. Tag that commit `packages/client-sdk/go/vX.Y.Z`, and push the tag.
+
+When the shared types did not change, do only step 5. The SDK keeps the earlier version of the
+shared types.
 
 ## 7. Go idioms used here
 

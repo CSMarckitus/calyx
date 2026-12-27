@@ -10,10 +10,10 @@ const packageRoot = new URL("..", import.meta.url);
 // dist/ (pretest builds it).
 test("a CommonJS program loads every entry with require()", () => {
   const program = [
-    'const { createBackendClient } = require("@calyx/client-sdk/backend");',
-    'const { createCoreClient } = require("@calyx/client-sdk/core");',
-    'const { verifyWebhook } = require("@calyx/client-sdk/webhooks");',
-    'const { isCalyxError } = require("@calyx/client-sdk/errors");',
+    'const { createBackendClient } = require("@calyx-api/client-sdk/backend");',
+    'const { createCoreClient } = require("@calyx-api/client-sdk/core");',
+    'const { verifyWebhook } = require("@calyx-api/client-sdk/webhooks");',
+    'const { isCalyxError } = require("@calyx-api/client-sdk/errors");',
     "console.log([createBackendClient, createCoreClient, verifyWebhook, isCalyxError]",
     '  .map((f) => typeof f).join(","));',
   ].join("\n");

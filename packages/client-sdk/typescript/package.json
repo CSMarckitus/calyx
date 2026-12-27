@@ -1,11 +1,32 @@
 {
-  "name": "@calyx/client-sdk",
+  "name": "@calyx-api/client-sdk",
   "version": "0.2.0",
   "description": "Typed TypeScript client for the Calyx backend and core APIs, with webhook checks.",
   "author": "CSMarckitus <88045486+CSMarckitus@users.noreply.github.com>",
   "license": "Apache-2.0",
+  "homepage": "https://github.com/CSMarckitus/calyx/tree/main/packages/client-sdk/typescript#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CSMarckitus/calyx.git",
+    "directory": "packages/client-sdk/typescript"
+  },
+  "bugs": {
+    "url": "https://github.com/CSMarckitus/calyx/issues"
+  },
+  "keywords": [
+    "whatsapp",
+    "whatsapp-api",
+    "calyx",
+    "sdk",
+    "api-client",
+    "grpc",
+    "webhooks",
+    "typescript"
+  ],
   "type": "module",
-  "private": true,
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": false,
   "engines": {
     "node": ">=22.12"

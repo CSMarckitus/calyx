@@ -1,29 +1,35 @@
-# @calyx/client-sdk (TypeScript)
+# @calyx-api/client-sdk (TypeScript)
 
 Typed TypeScript clients for the Calyx backend (HTTP) and the Calyx core (gRPC), with a check for
 the signature of webhooks.
 
-Status: version 0.1, early alpha. The package is private and not published yet.
+Status: version 0.2.0, early alpha. The package is on npm.
 The versions stay at `0.x` while the contracts change.
 
 ## 1. Installation and the choice of a client
 
 Use Node 22.12 or later. The package is ESM, and a CommonJS program can load it with `require()`
-(see "Use from JavaScript" below). Install it from a local pack until it is published:
+(see "Use from JavaScript" below). Install it from npm:
 
 ```bash
-pnpm --filter @calyx/client-sdk build
-pnpm --filter @calyx/client-sdk exec pnpm pack
+npm install @calyx-api/client-sdk
+```
+
+To use the code of the repository instead, make a local pack:
+
+```bash
+pnpm --filter @calyx-api/client-sdk build
+pnpm --filter @calyx-api/client-sdk exec pnpm pack
 ```
 
 The package has no root entry. Import only the entry that you need.
 
 | Entry | Contents | Loads gRPC |
 |---|---|---|
-| `@calyx/client-sdk/backend` | `createBackendClient` | no |
-| `@calyx/client-sdk/core` | `createCoreClient` (Node, Bun and Deno only) | yes |
-| `@calyx/client-sdk/webhooks` | `verifyWebhook`, `parseEvent`, `CalyxEvent` | no |
-| `@calyx/client-sdk/errors` | `CalyxError`, `isCalyxError`, the code types | no |
+| `@calyx-api/client-sdk/backend` | `createBackendClient` | no |
+| `@calyx-api/client-sdk/core` | `createCoreClient` (Node, Bun and Deno only) | yes |
+| `@calyx-api/client-sdk/webhooks` | `verifyWebhook`, `parseEvent`, `CalyxEvent` | no |
+| `@calyx-api/client-sdk/errors` | `CalyxError`, `isCalyxError`, the code types | no |
 
 The `backend`, `webhooks` and `errors` entries have no run-time dependency and no `node:` import.
 A bundle test checks this. The `core` entry loads gRPC (`@grpc/grpc-js`). In a web build, a
@@ -62,7 +68,7 @@ the wire (`snake_case`). The SDK never converts them. The names of the calls are
 Send one message. The SDK makes the idempotency key and returns it.
 
 ```ts
-import { createBackendClient } from "@calyx/client-sdk/backend";
+import { createBackendClient } from "@calyx-api/client-sdk/backend";
 
 const calyx = createBackendClient({ baseUrl: "https://calyx.example.com", apiKey });
 const { data, idempotencyKey } = await calyx.sendMessage({ id: instanceId, to: "34600000000", text: "Hello" });
@@ -85,7 +91,7 @@ try {
 Handle an error by its retry advice.
 
 ```ts
-import { isCalyxError } from "@calyx/client-sdk/errors";
+import { isCalyxError } from "@calyx-api/client-sdk/errors";
 
 try {
   await calyx.sendMessage(params);
@@ -119,7 +125,7 @@ A `break` or an abort closes the connection. It does not cancel the pairing. `ca
 Receive a webhook. Give the raw body, never parsed JSON.
 
 ```ts
-import { verifyWebhook } from "@calyx/client-sdk/webhooks";
+import { verifyWebhook } from "@calyx-api/client-sdk/webhooks";
 
 // In your HTTP handler. `rawBody` is a string or a Uint8Array.
 const event = await verifyWebhook({ rawBody, headers: req.headers, secret });
@@ -145,8 +151,8 @@ and calls. Only the type checks are lost. An ES module program uses `import`, as
 above. A CommonJS program uses `require()`:
 
 ```js
-const { createBackendClient } = require("@calyx/client-sdk/backend");
-const { isCalyxError } = require("@calyx/client-sdk/errors");
+const { createBackendClient } = require("@calyx-api/client-sdk/backend");
+const { isCalyxError } = require("@calyx-api/client-sdk/errors");
 
 async function main() {
   const calyx = createBackendClient({ baseUrl: "https://calyx.example.com", apiKey });
@@ -166,8 +172,8 @@ tenants. It is meant for a private network, so access control is the work of the
 the backend). The core client sends the token of the core, `GRPC_AUTH_TOKEN`.
 
 ```ts
-import { createCoreClient } from "@calyx/client-sdk/core";
-import { isCalyxError } from "@calyx/client-sdk/errors";
+import { createCoreClient } from "@calyx-api/client-sdk/core";
+import { isCalyxError } from "@calyx-api/client-sdk/errors";
 
 const core = createCoreClient({ address: "core:50051", token, tls: false });
 ```
@@ -254,8 +260,8 @@ Import the core client in a web build by mistake. The bundler takes the `browser
 of the `core` entry. The code runs, and `createCoreClient` throws `unsupported_runtime`.
 
 ```ts
-import { createCoreClient } from "@calyx/client-sdk/core";
-import { isCalyxError } from "@calyx/client-sdk/errors";
+import { createCoreClient } from "@calyx-api/client-sdk/core";
+import { isCalyxError } from "@calyx-api/client-sdk/errors";
 
 try {
   createCoreClient({ address: "core:50051", token, tls: false });

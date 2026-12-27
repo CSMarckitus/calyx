@@ -17,12 +17,12 @@ const tools = [
   "cancel_bulk_job",
 ];
 
-// The official SDK packages, for the panel and the docs page. The packages are not published
+// The official SDK packages, for the panel and the docs page. Most packages are not published
 // yet, so neither gives an install command. `kind` says what the package covers. A core client
 // is for the private network, so the panel lists only the packages that cover the backend.
 export type SdkKind = "Backend and core client" | "Backend client" | "Core client";
 export const sdks: { language: string; name: string; kind: SdkKind }[] = [
-  { language: "TypeScript", name: "@calyx/client-sdk", kind: "Backend and core client" },
+  { language: "TypeScript", name: "@calyx-api/client-sdk", kind: "Backend and core client" },
   {
     language: "Go",
     name: "github.com/csmarckitus/calyx/packages/client-sdk/go",
@@ -90,7 +90,10 @@ export function ConnectProgram({ level, apiKey }: { level: Level; apiKey?: strin
         server admin holds.
       </p>
       <Part title="The SDKs">
-        <p className={muted}>The SDK packages are not published yet.</p>
+        <p className={muted}>
+          The TypeScript package is on npm, the Python packages are on PyPI, and the Go module is on
+          pkg.go.dev. The PHP packages are not published yet.
+        </p>
         <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
           {sdks
             .filter(({ kind }) => kind !== "Core client")

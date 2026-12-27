@@ -12,8 +12,8 @@ your program ◀──signed webhooks────────── Calyx core
 > of Service of WhatsApp. WhatsApp can ban a number, and no setup prevents a ban. Never send
 > unsolicited messages.
 
-Status: version 0.2.0, early alpha. The package is not on PyPI. The versions stay at `0.x` while
-the contracts change.
+Status: version 0.2.0, early alpha. The package is on PyPI. The versions stay at `0.x` while the
+contracts change.
 
 | I want to... | Read |
 |---|---|
@@ -44,13 +44,12 @@ An instance is one WhatsApp number that Calyx manages. You also need Python 3.12
 
 ### Install
 
-Get the Calyx repository. In the folder of your program, make a virtual environment. Install the
-package with the path of the Calyx repository:
+In the folder of your program, make a virtual environment. Then install the package from PyPI:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
-pip install /path/to/calyx/packages/client-sdk/python/backend
+pip install calyx-client-sdk
 ```
 
 This package installs no gRPC. The import name is `calyx_client_sdk`. For a program on the private

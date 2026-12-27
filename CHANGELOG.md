@@ -7,6 +7,14 @@ API.
 
 ## [Unreleased]
 
+### Changed
+
+- The TypeScript client SDK has a new name, `@calyx-api/client-sdk`, and it is on npm. Change the
+  imports from `@calyx/client-sdk` to `@calyx-api/client-sdk`.
+- The Python client SDKs, `calyx-client-sdk` and `calyx-client-sdk-core`, are on PyPI.
+- The Go client SDK is on pkg.go.dev, and its scripts no longer need `GOPRIVATE`. The VB6 client
+  SDK is a zip on each GitHub release.
+
 ## [0.2.0] - 2026-12-27
 
 ### Added

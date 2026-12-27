@@ -407,7 +407,7 @@ TypeScript, Go, PHP, Python and VB6, so even an old Windows program can send. Se
 
 | Language | Minimum version | Package | What it reaches |
 |---|---|---|---|
-| TypeScript and JavaScript | Node 22.12 or later | [`@calyx/client-sdk`](./packages/client-sdk/typescript) | Backend + core |
+| TypeScript and JavaScript | Node 22.12 or later | [`@calyx-api/client-sdk`](./packages/client-sdk/typescript) | Backend + core |
 | Go | Go 1.26 or later | [`github.com/csmarckitus/calyx/packages/client-sdk/go`](./packages/client-sdk/go) | Backend + core |
 | PHP | PHP 8.3 or later | [`calyx/client-sdk`](./packages/client-sdk/php/client) | Backend |
 | PHP | PHP 8.3 or later, with `ext-grpc` | [`calyx/client-sdk-core`](./packages/client-sdk/php/core) | Core |
@@ -415,7 +415,12 @@ TypeScript, Go, PHP, Python and VB6, so even an old Windows program can send. Se
 | Python | Python 3.12 or later | [`calyx-client-sdk-core`](./packages/client-sdk/python/core) | Core |
 | VB6 | Windows 7 SP1 or later, with WinHTTP 5.1 (Windows 7 needs [the TLS 1.2 fix](./packages/client-sdk/vb6/README.md#10-tls-on-windows-7)) | [`packages/client-sdk/vb6`](./packages/client-sdk/vb6) | Backend |
 
-The packages are not published yet.
+The TypeScript package is on [npm](https://www.npmjs.com/package/@calyx-api/client-sdk). The Python packages are on PyPI:
+[`calyx-client-sdk`](https://pypi.org/project/calyx-client-sdk/) and
+[`calyx-client-sdk-core`](https://pypi.org/project/calyx-client-sdk-core/). The Go module is on
+[pkg.go.dev](https://pkg.go.dev/github.com/csmarckitus/calyx/packages/client-sdk/go). The PHP
+packages are not published yet. For VB6, download the zip of the
+[latest release](https://github.com/CSMarckitus/calyx/releases/latest).
 
 ### Complete clients, not thin generated clients
 
