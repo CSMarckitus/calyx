@@ -2,11 +2,12 @@
 
 ## Supported versions
 
-Only the latest version gets security fixes. The branch `main` always has it.
+Only the latest version gets security fixes. The branch `main` always has it, and the
+[latest release](https://github.com/CSMarckitus/calyx/releases/latest) names its number.
 
 | Version | Supported |
 |---|---|
-| 0.1.x (latest) | ✅ |
+| The latest version | ✅ |
 | Older versions | ❌ |
 
 ## Report a vulnerability
